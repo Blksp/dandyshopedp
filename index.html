@@ -701,7 +701,7 @@ window.imgSrc=function(f){return window.EMBED_IMGS[f]||('assets/'+f);};
       {img:"oud-amethyst.jpg",brand:"Lattafa",name:"Badee Al Oud Amethyst",ml:100,price:635,was:0,cat:"arabe",gen:"M",notes:"Vainilla y rosa sobre fondo ámbar: dulce, elegante y muy femenino."},
       {img:"maharjan-silver.jpg",brand:"Lattafa",name:"Maharjan Silver",ml:100,price:899,was:0,cat:"arabe",gen:"H",notes:"Plateado, moderno y distintivo: un árabe fuera de lo común."},
       {img:"supremacy-heaven.jpg",brand:"Afnan",name:"Supremacy In Heaven",ml:100,price:899,was:0,cat:"arabe",gen:"H",notes:"Fresco acuático con toque de lujo: limpio, elegante y muy versátil para el calor."},
-      {img:"mandarin-sky-elixir.jpg",brand:"Armaf",name:"Odyssey Mandarin Sky Elixir",ml:100,price:1100,was:0,cat:"arabe",gen:"H",notes:"El lado oscuro de la línea Odyssey: mandarina intensa sobre fondo amaderado y ámbar."},
+      {img:"mandarin-sky-elixir.jpg",brand:"Armaf",name:"Odyssey Mandarin Sky Elixir",ml:100,price:1100,was:0,out:1,cat:"arabe",gen:"H",notes:"El lado oscuro de la línea Odyssey: mandarina intensa sobre fondo amaderado y ámbar."},
       {img:"odyssey-homme-black.jpg",brand:"Armaf",name:"Odyssey Homme Black",ml:100,price:1000,was:0,cat:"arabe",gen:"H",notes:"Negro, sobrio y elegante: el Odyssey para traje y noche, sin estridencias."},
       {img:"odyssey-artisto.jpg",brand:"Armaf",name:"Odyssey Artisto The Red Edition",ml:100,price:990,was:0,cat:"arabe",gen:"H",notes:"Rojo y atrevido: especiado dulce con mucho carácter."},
       {img:"odyssey-homme-white.jpg",brand:"Armaf",name:"Odyssey Homme White",ml:100,price:900,was:0,cat:"arabe",gen:"H",notes:"Blanco y limpio: frescura luminosa para todos los días, del gym a la oficina."},
@@ -791,7 +791,7 @@ window.imgSrc=function(f){return window.EMBED_IMGS[f]||('assets/'+f);};
       grid.innerHTML = list.map(function(p){
         var inCart = cart[p.img] ? " added" : "";
         var inCartTxt = cart[p.img] ? "En tu pedido ✓" : "Añadir al pedido";
-        var badge = p.hot ? '<span class="badge">Más vendido</span>' : (p.last ? '<span class="badge dark">Últimas piezas</span>' : "");
+        var badge = p.out ? '<span class="badge dark">Agotado</span>' : (p.hot ? '<span class="badge">Más vendido</span>' : (p.last ? '<span class="badge dark">Últimas piezas</span>' : ""));
         var was = p.was ? '<span class="was">'+money(p.was)+'</span><span class="save">−'+Math.round((1-p.price/p.was)*100)+'%</span>' : "";
         var waText = encodeURIComponent("Hola, me interesa el perfume " + p.brand + " " + p.name + " " + p.ml + " ml (" + money(p.price) + "). ¿Sigue disponible?");
         return '<article class="card">' +
